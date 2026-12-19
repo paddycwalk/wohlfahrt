@@ -47,7 +47,7 @@ export function Imprint({
                   <h2 className="text-2xl text-foreground mb-4">
                     Vertreten durch
                   </h2>
-                  <p>Geschäftsführer: Uwe Wohlfahrt, Volker Wohlfahrt</p>
+                  <p>Geschäftsführer: Volker Wohlfahrt, Yannik Wohlfahrt</p>
                 </section>
 
                 <section>
@@ -141,7 +141,7 @@ export function Imprint({
                   <p>
                     Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:
                     <br />
-                    Uwe Wohlfahrt, Volker Wohlfahrt
+                    Volker Wohlfahrt, Yannik Wohlfahrt
                     <br />
                     Hinterer Spielbach 4<br />
                     72793 Pfullingen

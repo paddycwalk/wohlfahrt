@@ -205,7 +205,7 @@ export const defaultAboutContent: AboutContent = {
 
   statementHeadline: "\u201EQualitätsbewusst und Termingerecht\u201C",
   statementParagraphs: [
-    "Um sicherzustellen, dass diese Firmenphilosophie immer gewährleistet ist, arbeiten wir ausschließlich mit hochqualifiziertem Personal. Jede Baustelle wird von Uwe Wohlfahrt persönlich oder von unserem Fliesenlegermeister überwacht.",
+    "Um sicherzustellen, dass diese Firmenphilosophie immer gewährleistet ist, arbeiten wir ausschließlich mit hochqualifiziertem Personal. Jede Baustelle wird von Yannik Wohlfahrt persönlich oder von unserem Fliesenlegermeister überwacht.",
     "Im Jahre 2006 eröffneten wir unsere Ausstellung am Firmensitz in Pfullingen. Hier findet jeder Kunde die passenden Fliesen zu fairen Preisen – auch ausgefallene Fliesen, die es nicht \u201Ean jeder Ecke\u201C gibt. Nach telefonischer Terminvereinbarung werden unsere Kunden vom Firmeninhaber persönlich und ganz individuell beraten.",
   ],
 };
