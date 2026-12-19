@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { SectionHeader } from "../components/molecules/SectionHeader";
 import { RevealText } from "../components/molecules/RevealText";
 import { MapEmbed } from "../components/molecules/MapEmbed";
+import { ClosureNote } from "../components/molecules/ClosureNote";
 import {
   MapPin,
   Clock,
@@ -198,6 +199,9 @@ export function Showroom({
                       <h3 className="text-sm tracking-[0.15em] uppercase text-accent mb-1">
                         {item.title}
                       </h3>
+                      {item.rows && (
+                        <ClosureNote notice={s.notice} className="mb-2" />
+                      )}
                       {item.note && (
                         <p className="text-sm text-accent mb-2">{item.note}</p>
                       )}

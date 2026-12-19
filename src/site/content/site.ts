@@ -89,6 +89,8 @@ export const defaultSiteSettings: SiteSettings = {
     closedDay("Sunday"),
   ],
   openingHoursNote: "Beratung nach Vereinbarung",
+  // Hinweise werden ausschliesslich in Storyblok gepflegt (Feld "Hinweise").
+  notice: null,
 
   social: {
     facebook: "https://www.facebook.com/FliesenWohlfahrt/",

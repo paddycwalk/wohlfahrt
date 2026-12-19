@@ -8,6 +8,7 @@ import { MapEmbed } from "../components/molecules/MapEmbed";
 import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
 import { useSiteSettings } from "@/site/content/SiteSettingsProvider";
 import { CLOSED_LABEL, openingHoursRows } from "@/site/content/site";
+import { ClosureNote } from "../components/molecules/ClosureNote";
 import {
   defaultContactContent,
   type ContactContent,
@@ -127,6 +128,7 @@ export function Contact({
                     <h3 className="text-sm tracking-[0.15em] uppercase text-accent mb-1">
                       Öffnungszeiten
                     </h3>
+                    <ClosureNote notice={s.notice} className="mb-2" />
                     {s.openingHoursNote && (
                       <p className="text-sm text-accent mb-2">
                         {s.openingHoursNote}

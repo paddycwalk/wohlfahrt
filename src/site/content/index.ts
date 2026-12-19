@@ -3,6 +3,7 @@ import { resolveYearTokens, yearsSinceFounding } from "../lib/years";
 import { headers } from "next/headers";
 import { cache } from "react";
 import { WEEKDAYS, defaultSiteSettings } from "./site";
+import { pickNotice } from "./notice";
 import type { Geo, NavItem, OpeningDay, SiteSettings } from "./types";
 import { defaultHomeContent } from "./pages/home";
 import type {
@@ -309,6 +310,7 @@ async function loadSiteSettings(): Promise<SiteSettings> {
     // Defaults zurueck, damit Teil-Pflege moeglich ist.
     const d = defaultSiteSettings;
     const foundingYear = Number(c.foundingYear) || d.foundingYear;
+    const openingHours = openingDays(c.openingHours) ?? d.openingHours;
     return {
       ...d,
       companyName: c.companyName || d.companyName,
@@ -334,7 +336,8 @@ async function loadSiteSettings(): Promise<SiteSettings> {
       },
       mapEmbedUrl: c.mapEmbedUrl || d.mapEmbedUrl,
       // Strukturierte Listen nur uebernehmen, wenn vorhanden:
-      openingHours: openingDays(c.openingHours) ?? d.openingHours,
+      openingHours,
+      notice: pickNotice(c.notices, openingHours, undefined, editableOf),
       geo: geoFrom(c.geoLatitude, c.geoLongitude, d.geo),
       mainNav: navItems(c.mainNav, d.mainNav),
       footerQuickLinks: navItems(c.footerQuickLinks, d.footerQuickLinks),

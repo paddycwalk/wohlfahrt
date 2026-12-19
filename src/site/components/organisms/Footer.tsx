@@ -6,6 +6,7 @@ import { FacebookIcon, InstagramIcon } from "../atoms/BrandIcons";
 import { Logo } from "../atoms/Logo";
 import { useSiteSettings } from "@/site/content/SiteSettingsProvider";
 import { CLOSED_LABEL, openingHoursRows } from "@/site/content/site";
+import { ClosureNote } from "../molecules/ClosureNote";
 
 export function Footer() {
   const s = useSiteSettings();
@@ -119,6 +120,7 @@ export function Footer() {
           {/* Opening Hours */}
           <div>
             <h2 className="text-lg mb-4">Öffnungszeiten</h2>
+            <ClosureNote notice={s.notice} className="text-white mb-4" />
             {s.openingHoursNote && (
               <p className="text-base text-accent-on-dark mb-4">
                 {s.openingHoursNote}

@@ -45,6 +45,25 @@ export interface OpeningDay {
   slots: TimeRange[];
 }
 
+/**
+ * Ein Hinweis, der heute gilt (Storyblok: Blok `notice` in "settings").
+ * Erscheint als Banner auf der Startseite; mit Betriebsruhe zusaetzlich als
+ * Vermerk bei den Oeffnungszeiten und als Sonderoeffnungszeit im JSON-LD.
+ */
+export interface Notice {
+  /** Kurze Ueberschrift, z. B. "Betriebsferien". */
+  title: string;
+  /** Freier Text. Leer: bei Betriebsruhe wird ein Standardsatz erzeugt. */
+  text: string;
+  /** Betriebsruhe als `YYYY-MM-DD`, beide Tage einschliesslich. */
+  closedFrom?: string;
+  closedUntil?: string;
+  /** Erster regulaerer Oeffnungstag nach der Betriebsruhe. */
+  reopensOn?: string;
+  link?: { label: string; href: string };
+  editable?: string;
+}
+
 /** Globale, seitenweit genutzte Geschaeftsdaten (Storyblok: "settings"). */
 export interface SiteSettings {
   companyName: string;
@@ -75,6 +94,11 @@ export interface SiteSettings {
   openingHours: OpeningDay[];
   /** Zusatzhinweis unter den Zeiten, z. B. "Beratung nach Vereinbarung". */
   openingHoursNote: string;
+  /**
+   * Der heute gueltige Hinweis (Banner Startseite, Vermerk Oeffnungszeiten).
+   * Wird pro Anfrage auf dem Server ausgewaehlt; `null` = kein Hinweis.
+   */
+  notice: Notice | null;
 
   // Sonstiges
   social: {

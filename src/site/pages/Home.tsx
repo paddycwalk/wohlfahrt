@@ -10,6 +10,8 @@ import { StatsCounter } from "../components/molecules/StatsCounter";
 import { SplitImageCard } from "../components/molecules/SplitImageCard";
 import { BeforeAfterSlider } from "../components/molecules/BeforeAfterSlider";
 import { RevealText } from "../components/molecules/RevealText";
+import { HeroNotice } from "../components/molecules/HeroNotice";
+import { useSiteSettings } from "../content/SiteSettingsProvider";
 import { asset } from "../lib/asset";
 import {
   Layers,
@@ -42,6 +44,7 @@ export function Home({
 }: {
   content?: HomeContent;
 }) {
+  const { notice } = useSiteSettings();
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -64,7 +67,10 @@ export function Home({
         ref={heroRef}
         // `svh` statt `vh`: auf Mobilgeraeten ist 100vh hoeher als der sichtbare
         // Bereich, die Buttons am unteren Rand lagen unter der Browserleiste.
-        className="relative h-svh flex items-end overflow-hidden"
+        // `min-h` statt `h`: auf kleinen Bildschirmen (320 px, starker Zoom)
+        // oder mit Hinweis-Banner waechst der Hero mit, statt den Inhalt oben
+        // unter der festen Kopfzeile abzuschneiden.
+        className="relative min-h-svh flex items-end overflow-hidden"
       >
         <motion.div className="absolute inset-0" style={{ scale: heroScale }}>
           <ImageWithFallback
@@ -80,8 +86,11 @@ export function Home({
 
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 container mx-auto px-4 pb-16 md:pb-24"
+          // `pt-28`: Abstand zur festen Kopfzeile (80 px), falls der Inhalt
+          // hoeher als der Bildschirm wird.
+          className="relative z-10 container mx-auto px-4 pt-28 pb-16 md:pb-24"
         >
+          <HeroNotice notice={notice} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <h1 className="sr-only">

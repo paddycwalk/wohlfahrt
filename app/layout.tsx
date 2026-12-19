@@ -7,6 +7,7 @@ import { fontFaceCss, fontPreloads } from "@/site/config/fonts";
 import { getSiteSettings } from "@/site/content";
 import { SiteSettingsProvider } from "@/site/content/SiteSettingsProvider";
 import { openingHoursSpecification } from "@/site/content/site";
+import { specialOpeningHoursSpecification } from "@/site/content/notice";
 import { StoryblokProvider } from "@/site/components/providers/StoryblokProvider";
 import type { SiteSettings } from "@/site/content/types";
 import {
@@ -117,6 +118,10 @@ function buildJsonLd(s: SiteSettings) {
     },
     hasMap: mapsSearchUrl(`${s.street}, ${s.zip} ${s.city}`),
     openingHoursSpecification: openingHoursSpecification(s),
+    // Gepflegte Betriebsruhe (z. B. Betriebsferien) – entfaellt sonst.
+    specialOpeningHoursSpecification: specialOpeningHoursSpecification(
+      s.notice,
+    ),
     // Am Betrieb selbst statt nur auf der Kontaktseite: Google wertet
     // Strukturdaten je Seite aus, der Kontaktweg soll ueberall gelten.
     contactPoint: {

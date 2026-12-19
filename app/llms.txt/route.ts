@@ -2,6 +2,7 @@ import { DEFAULT_DESCRIPTION, SITE_URL, pageSeo, type PageKey } from "@/site/con
 import { AREA_SERVED } from "@/site/config/jsonld";
 import { getServicesContent, getSiteSettings } from "@/site/content";
 import { CLOSED_LABEL, openingHoursRows } from "@/site/content/site";
+import { closureNoteLines } from "@/site/content/notice";
 
 /**
  * /llms.txt – Kurzprofil des Betriebs fuer KI-Suchen (https://llmstxt.org).
@@ -28,6 +29,14 @@ const LEGAL_PAGES: PageKey[] = ["imprint", "privacy", "disclaimer"];
 function pageLink(key: PageKey): string {
   const page = pageSeo[key];
   return `[${page.title ?? "Startseite"}](${SITE_URL}${page.path})`;
+}
+
+/** Gepflegte Betriebsruhe als Listenpunkt, sonst nichts. */
+function closureLines(notice: Parameters<typeof closureNoteLines>[0]) {
+  const c = closureNoteLines(notice);
+  return c
+    ? [`- ${c.label}: ${c.range} geschlossen, ab ${c.reopen} wieder geöffnet`]
+    : [];
 }
 
 export async function GET() {
@@ -60,6 +69,7 @@ export async function GET() {
     "",
     ...hours,
     ...(s.openingHoursNote ? [`- ${s.openingHoursNote}`] : []),
+    ...closureLines(s.notice),
     "",
     "## Leistungen",
     "",
