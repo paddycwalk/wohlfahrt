@@ -8,13 +8,25 @@
 #
 # Aufruf vom Mac aus, das Skript muss nicht auf den Server kopiert werden:
 #
-#   ssh root@<SERVER-IP> 'bash -s' -- neu.fliesen-wohlfahrt.de \
+#   ssh root@<SERVER-IP> 'bash -s' -- www.fliesen-wohlfahrt.de \
 #     < deploy/setup-server.sh
 #
-# Mehrere Domains sind erlaubt – sie zeigen dann alle auf dieselbe App:
+# Die ERSTE Domain ist die Hauptdomain: Nur sie liefert die App aus. Alle
+# weiteren leiten dauerhaft (301) auf sie um, mit Pfad. So gibt es fuer Google
+# genau eine Adresse – die Domain ohne www und die Zweitdomains waeren sonst
+# Kopien derselben Seite oder Umwege ueber eine Zwischenstation.
 #
-#   ssh root@<SERVER-IP> 'bash -s' -- neu.fliesen-wohlfahrt.de \
-#     fliesen-wohlfahrt.de www.fliesen-wohlfahrt.de < deploy/setup-server.sh
+#   ssh root@<SERVER-IP> 'bash -s' -- www.fliesen-wohlfahrt.de \
+#     fliesen-wohlfahrt.de \
+#     fliesen-meisterbetrieb.de www.fliesen-meisterbetrieb.de \
+#     fliesen-pfullingen.de www.fliesen-pfullingen.de \
+#     fliesenreutlingen.de www.fliesenreutlingen.de \
+#     xn--fliesen-tbingen-7vb.de www.xn--fliesen-tbingen-7vb.de \
+#     < deploy/setup-server.sh
+#
+# (xn--fliesen-tbingen-7vb.de = fliesen-tübingen.de)
+#
+# Die Hauptdomain muss mit SITE_URL in src/site/config/seo.ts uebereinstimmen.
 #
 # Der Port kommt ueber die Umgebungsvariable PORT (Standard 3000).
 #
@@ -91,7 +103,7 @@ fi
 
 # --- Caddyfile --------------------------------------------------------------
 
-log "Konfiguriere ${DOMAINS[*]} -> 127.0.0.1:${APP_PORT}"
+log "Konfiguriere ${DOMAINS[0]} -> 127.0.0.1:${APP_PORT}"
 
 CADDYFILE=/etc/caddy/Caddyfile
 if [ -f "$CADDYFILE" ] && ! grep -q "^# --- wohlfahrt" "$CADDYFILE"; then
@@ -112,18 +124,27 @@ if grep -q '^[[:space:]]*root \* /usr/share/caddy' "$CADDYFILE" 2>/dev/null; the
   ok "Beispielblock des Pakets entfernt"
 fi
 
-# Caddy nimmt mehrere Hostnamen in einer Zeile – Komma UND Leerzeichen, ein
-# blosses Komma lehnt es ab.
-host_line="$(printf '%s, ' "${DOMAINS[@]}")"
-host_line="${host_line%, }"
-cat >> "$CADDYFILE" <<EOF
-# --- wohlfahrt (von deploy/setup-server.sh verwaltet – nicht von Hand aendern)
-${host_line} {
-	encode zstd gzip
-	reverse_proxy 127.0.0.1:${APP_PORT}
-}
-# --- ende wohlfahrt
-EOF
+PRIMARY="${DOMAINS[0]}"
+REDIRECTS=("${DOMAINS[@]:1}")
+
+{
+  echo "# --- wohlfahrt (von deploy/setup-server.sh verwaltet – nicht von Hand aendern)"
+  echo "${PRIMARY} {"
+  printf '\tencode zstd gzip\n'
+  printf '\treverse_proxy 127.0.0.1:%s\n' "$APP_PORT"
+  echo "}"
+  if [ "${#REDIRECTS[@]}" -gt 0 ]; then
+    # Caddy nimmt mehrere Hostnamen in einer Zeile – Komma UND Leerzeichen, ein
+    # blosses Komma lehnt es ab.
+    redirect_line="$(printf '%s, ' "${REDIRECTS[@]}")"
+    echo ""
+    echo "# Weitere Domains: dauerhaft (301) auf die Hauptdomain, Pfad bleibt erhalten"
+    echo "${redirect_line%, } {"
+    printf '\tredir https://%s{uri} permanent\n' "$PRIMARY"
+    echo "}"
+  fi
+  echo "# --- ende wohlfahrt"
+} >> "$CADDYFILE"
 
 log "Pruefe die Konfiguration"
 caddy validate --config "$CADDYFILE" --adapter caddyfile >/dev/null 2>&1 \
@@ -139,8 +160,8 @@ ok "Caddy laeuft und startet beim Reboot automatisch mit"
 log "Fertig"
 cat <<EOF
 
-  Domains     : ${DOMAINS[*]}
-  Weiterleitung: 127.0.0.1:${APP_PORT}
+  Hauptdomain : ${PRIMARY} -> 127.0.0.1:${APP_PORT}
+  Umleitungen : ${REDIRECTS[*]:-keine}
   Zertifikat  : holt Caddy je Domain automatisch, sobald sie auf diesen Server
                 zeigt. Domains, die noch woanders zeigen, versucht Caddy im
                 Hintergrund weiter – das ist erwartet und stoert nicht.

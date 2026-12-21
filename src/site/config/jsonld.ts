@@ -1,4 +1,10 @@
-import { SITE_NAME, SITE_URL, pageSeo, type PageKey } from "./seo";
+import {
+  ALTERNATE_NAMES,
+  SITE_NAME,
+  SITE_URL,
+  pageSeo,
+  type PageKey,
+} from "./seo";
 
 /**
  * Strukturierte Daten (schema.org / JSON-LD)
@@ -73,6 +79,8 @@ export function websiteJsonLd() {
     "@id": WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
+    // Google waehlt daraus den Websitenamen ueber dem Suchtreffer.
+    alternateName: ALTERNATE_NAMES,
     inLanguage: "de-DE",
     publisher: { "@id": BUSINESS_ID },
   };

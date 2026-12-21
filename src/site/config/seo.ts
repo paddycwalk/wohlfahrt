@@ -10,11 +10,24 @@ export const SITE_NAME = "Wohlfahrt & Wohlfahrt";
 // Marke ausgeschrieben statt "W&W": nach dem vollen Namen wird gesucht, und
 // er ist identisch mit `og:site_name` und dem JSON-LD-Betrieb.
 export const SITE_TITLE_TEMPLATE = "%s | Wohlfahrt & Wohlfahrt";
-// Ort und Gewerk gehoeren in den Titel der Startseite – er ist das staerkste
-// Signal fuer lokale Suchen wie "Fliesen Pfullingen". Unter 60 Zeichen, damit
-// Google ihn nicht kuerzt.
+// Name vorn, dann Gewerk und Ort: Bei der Suche nach dem Namen ("wohlfahrt
+// pfullingen") konkurriert ein fast gleichnamiger Grosshaendler am Ort – der
+// Titel soll auf den ersten Blick zeigen, dass hier der Fliesenbetrieb steht.
+// Gewerk und Ort bleiben drin fuer Suchen wie "Fliesen Pfullingen". Unter 60
+// Zeichen, damit Google ihn nicht kuerzt.
 export const DEFAULT_TITLE =
-  "Fliesen & Naturstein in Pfullingen | Wohlfahrt & Wohlfahrt";
+  "Wohlfahrt & Wohlfahrt – Fliesen & Naturstein in Pfullingen";
+/**
+ * Schreibweisen, unter denen der Betrieb gesucht und genannt wird. Fliessen
+ * als `alternateName` in die Strukturdaten (Betrieb und Website), damit Google
+ * die Varianten demselben Betrieb zuordnet.
+ */
+export const ALTERNATE_NAMES = [
+  "Wohlfahrt & Wohlfahrt Fliesen",
+  "Fliesen Wohlfahrt",
+  "Wohlfahrt Fliesen Pfullingen",
+  "W&W Fliesen",
+];
 export const DEFAULT_DESCRIPTION =
   "Exklusive Fliesen, professionelle Verlegung und individuelle Gestaltung — Wohlfahrt & Wohlfahrt. Meisterbetrieb seit 1954 in Pfullingen.";
 export const OG_IMAGE =
